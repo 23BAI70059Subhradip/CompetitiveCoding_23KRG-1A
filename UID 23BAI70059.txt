@@ -1,0 +1,73 @@
+UID - 23BAI70059
+
+
+LC - 1971
+
+class Solution {
+public:
+    bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
+        vector<vector<int>> g(n);
+        for (auto&e : edges){
+            g[e[0]].push_back(e[1]);
+            g[e[1]].push_back(e[0]);
+        }
+        queue<int> q;
+
+        vector<int> vis(n, 0);
+
+
+        q.push(source);
+        vis[source] = 1;
+        while (!q.empty()){
+            int u = q.front();
+            q.pop();
+            if (u == destination) return true;
+            for (int v : g[u]) {
+                if (!vis[v]) {
+                    vis[v] = 1;
+                    q.push(v);
+                }
+            }
+        }
+        return false;
+    }
+};
+
+
+
+
+
+
+
+
+
+
+
+LC - 239 
+
+class Solution {
+public:
+    vector<int> maxSlidingWindow(vector<int>& nums, int k){
+        deque<int> d;
+        vector<int> output; 
+        
+        int n = nums.size(); 
+
+        for(int i = 0; i < n; i++){
+            int ele = nums[i];
+
+            if (!d.empty() && i-k >= d.front())
+                d.pop_front();
+            while( !d.empty() && nums[d.back()] < ele){
+                d.pop_back();
+            }d.push_back(i);
+            
+            // add 
+            if (i >= k - 1) {
+                output.push_back(nums[d.front()]);
+            }
+        }
+
+        return output; 
+    }
+};
